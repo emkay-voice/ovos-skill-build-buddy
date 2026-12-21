@@ -49,6 +49,8 @@ pages by voice, and remember where you got to.
 
 ### Pages on the screen
 
+![A page of IKEA's BILLY and LEGO's Robo Explorer, drawn by Build Buddy](docs/pages.png)
+
 On a normal OpenVoiceOS, install `ovos-skill-build-buddy[pages]` and the page
 itself is drawn on the screen (with [pypdfium2](https://pypi.org/project/pypdfium2/)).
 Without it, Build Buddy says the page number and shows the product, so you
