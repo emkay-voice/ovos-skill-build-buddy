@@ -23,7 +23,7 @@ Build Buddy makes one object of it, with no arguments. It can subclass
 | `find(query, lang)` | The products that fit what was said, best first: `[{"id", "name", "image"?}]`. `query` is the user's words, like `"billy"` or `"set 10266"`. |
 | `get(id, lang)` | One product, `{"id", "name", "image"?}`, or `None`. |
 | `instructions(id, lang)` | The instruction PDFs in order (a LEGO set can have several booklets): `[{"url", "title"?}]`. `[]` if there are none. |
-| `warnings(text, lang)` | Safety warnings to say before starting, taken from the first page's text, in the user's language. `[]` if none. |
+| `warnings(text, lang)` | Safety warnings to say before starting, taken from the text of the first three pages (IKEA has them on page 2), in the user's language. `[]` if none. |
 
 `lang` is a language code like `da-DK`. Exceptions are fine: Build Buddy logs them and
 tries the next source.

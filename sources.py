@@ -27,9 +27,9 @@ class BuildSource:
         """The instruction documents, in order: [{"url", "title"?}]."""
         return []
 
-    def warnings(self, first_page_text: str, lang: str) -> list:
+    def warnings(self, text: str, lang: str) -> list:
         """Safety warnings to say before starting, taken from the text of the first
-        page of the first document, in the user's language. [] if none."""
+        three pages of the first document, in the user's language. [] if none."""
         return []
 
 

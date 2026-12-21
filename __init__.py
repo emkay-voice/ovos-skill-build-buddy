@@ -219,7 +219,7 @@ class BuildBuddySkill(OVOSSkill):
         self.speak_dialog("found", {"name": product["name"], "pages": sum(d["pages"] for d in docs),
                                     "booklets": len(docs)})
         if self.settings.get("read_warnings", True):
-            text = self.documents.first_page_text(self.documents.fetch(docs[0]["url"]))
+            text = self.documents.first_pages_text(self.documents.fetch(docs[0]["url"]))
             for warning in source.warnings(text, self.lang)[:3]:
                 self.speak_dialog("warning")
                 self.speak(warning)

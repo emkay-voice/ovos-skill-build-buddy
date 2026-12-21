@@ -37,7 +37,7 @@ pages by voice, and remember where you got to.
   "which page?", "take a break" and "we're finished" go to Build Buddy first,
   so they don't start music or anything else. Big LEGO sets have several
   booklets: "next" on the last page goes on to the next booklet.
-- **Warnings are read aloud.** Where the first page has text – like IKEA's
+- **Warnings are read aloud.** Where the first pages have text – like IKEA's
   "fasten to the wall so it can't tip over" – Emkay says it before you start.
 - **Where you got to is kept.** Builds are saved on the device, so a big build
   can wait until tomorrow: "let's continue" goes back to the page you got to.

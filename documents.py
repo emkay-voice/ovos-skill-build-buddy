@@ -42,10 +42,13 @@ class Documents:
         return len(PdfReader(io.BytesIO(data)).pages)
 
     @staticmethod
-    def first_page_text(data):
+    def first_pages_text(data, pages=3):
+        """The text of the first few pages – where makers put their warnings
+        (IKEA's are on page 2, in every language)."""
         from pypdf import PdfReader
         try:
-            return PdfReader(io.BytesIO(data)).pages[0].extract_text() or ""
+            reader = PdfReader(io.BytesIO(data))
+            return "\n".join(page.extract_text() or "" for page in reader.pages[:pages])
         except Exception:
             return ""
 
