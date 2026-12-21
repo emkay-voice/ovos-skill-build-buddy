@@ -240,6 +240,9 @@ class BuildBuddySkill(OVOSSkill):
             self.gui["caption"] = caption
             self.gui["fill"] = "PreserveAspectFit"
             self.gui["background_color"] = "#ffffff"
+            # the product's picture in a frame, so the face's speech bubble fits beside it (ovos-gui-web);
+            # a page of the instructions fills the screen – it has to be read
+            self.gui["frame"] = not picture
             self.gui.show_page("SYSTEM_ImageFrame", override_idle=True)
         if say_page or not picture:
             self.speak_dialog("page", {"page": build["page"], "pages": doc["pages"]})
