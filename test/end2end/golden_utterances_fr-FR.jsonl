@@ -1,0 +1,8 @@
+{"utterance": "aide-moi à construire un billy", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "montre-moi la notice de billy", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "aide-moi à le construire", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "construisons-le", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "on continue", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "continue mon montage", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "qu'est-ce que je construis", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}
+{"utterance": "qu'est-ce que je suis en train de construire", "lang": "fr-FR", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}

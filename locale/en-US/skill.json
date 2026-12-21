@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Build Buddy",
+  "description": "Turns the pages of picture instructions – a LEGO set, an IKEA bookcase – while your hands are busy, says the safety warnings, and remembers where you got to.",
+  "examples": [
+    "help me build set 10266",
+    "help me build a billy",
+    "next",
+    "go to page 12",
+    "which page am I on",
+    "take a break",
+    "let's continue",
+    "what am I building"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

@@ -1,0 +1,16 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.build_buddy.start.response:
+    when: 'after ovos.build_buddy.start – whether the build could be started'
+    data: '{started}'
+listens:
+  ovos.build_buddy.offer:
+    does: 'another skill (Bricks) offers a product – "help me build it" then starts it'
+  ovos.build_buddy.start:
+    does: 'another skill starts a build: {source, id, name?} – answers with .response'
+  gui.interaction:
+    does: 'a tap on one of the products to choose from (SYSTEM_select)'
+  ovos-skill-build-buddy.emkay-voice.select:
+    does: 'a tap on one of the products to choose from (SYSTEM_select, legacy GUI)'

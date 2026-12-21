@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Byggebuddy",
+  "description": "Bladrer i billedvejledninger – et LEGO-sæt, en IKEA-reol – mens du har hænderne fulde, siger sikkerhedsadvarslerne og husker, hvor du kom til.",
+  "examples": [
+    "hjælp mig med at bygge sæt 10266",
+    "hjælp mig med at bygge en billy",
+    "næste",
+    "gå til side 12",
+    "hvilken side er jeg på",
+    "hold en pause",
+    "lad os fortsætte",
+    "hvad er jeg ved at bygge"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

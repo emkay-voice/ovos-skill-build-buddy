@@ -1,0 +1,30 @@
+{
+  "numbers": {
+    "en": 1,
+    "ett": 1,
+    "to": 2,
+    "tre": 3,
+    "fire": 4,
+    "fem": 5,
+    "seks": 6,
+    "sju": 7,
+    "åtte": 8,
+    "ni": 9,
+    "ti": 10,
+    "elleve": 11,
+    "tolv": 12,
+    "femten": 15,
+    "tjue": 20
+  },
+  "ordinals": {
+    "første": 1,
+    "andre": 2,
+    "tredje": 3,
+    "fjerde": 4,
+    "siste": -1,
+    "nummer en": 1,
+    "nummer to": 2,
+    "nummer tre": 3
+  },
+  "and": "og"
+}

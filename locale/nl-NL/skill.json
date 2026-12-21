@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Bouwmaatje",
+  "description": "Bladert door plaatjeshandleidingen – een LEGO-set, een IKEA-boekenkast – terwijl je je handen vol hebt, leest de veiligheidswaarschuwingen voor en onthoudt waar je was.",
+  "examples": [
+    "help me set 10266 te bouwen",
+    "help me een billy in elkaar te zetten",
+    "volgende",
+    "ga naar pagina 12",
+    "op welke pagina ben ik",
+    "neem een pauze",
+    "laten we verder gaan",
+    "wat ben ik aan het bouwen"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

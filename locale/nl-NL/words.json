@@ -1,0 +1,30 @@
+{
+  "numbers": {
+    "een": 1,
+    "één": 1,
+    "twee": 2,
+    "drie": 3,
+    "vier": 4,
+    "vijf": 5,
+    "zes": 6,
+    "zeven": 7,
+    "acht": 8,
+    "negen": 9,
+    "tien": 10,
+    "elf": 11,
+    "twaalf": 12,
+    "vijftien": 15,
+    "twintig": 20
+  },
+  "ordinals": {
+    "eerste": 1,
+    "tweede": 2,
+    "derde": 3,
+    "vierde": 4,
+    "laatste": -1,
+    "nummer een": 1,
+    "nummer twee": 2,
+    "nummer drie": 3
+  },
+  "and": "en"
+}

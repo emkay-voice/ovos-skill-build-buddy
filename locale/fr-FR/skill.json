@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Copain de montage",
+  "description": "Tourne les pages des notices en images – un set LEGO, une bibliothèque IKEA – pendant que tu as les mains prises, lit les consignes de sécurité et se souvient où tu en étais.",
+  "examples": [
+    "aide-moi à construire le set 10266",
+    "aide-moi à monter une billy",
+    "suivant",
+    "va à la page 12",
+    "je suis à quelle page",
+    "fais une pause",
+    "on continue",
+    "qu'est-ce que je construis"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Byggekompis",
+  "description": "Blar i bildeveiledninger – et LEGO-sett, en IKEA-bokhylle – mens du har hendene fulle, sier sikkerhetsadvarslene og husker hvor du kom til.",
+  "examples": [
+    "hjelp meg å bygge sett 10266",
+    "hjelp meg å bygge en billy",
+    "neste",
+    "gå til side 12",
+    "hvilken side er jeg på",
+    "ta en pause",
+    "la oss fortsette",
+    "hva holder jeg på å bygge"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

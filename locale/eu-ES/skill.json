@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Muntaketa laguna",
+  "description": "Marrazkidun argibideen orriak pasatzen ditu – LEGO multzo bat, IKEA apalategi bat – eskuak beteta dituzun bitartean, segurtasun-oharrak irakurtzen ditu eta non geratu zinen gogoratzen du.",
+  "examples": [
+    "lagundu 10266 multzoa eraikitzen",
+    "lagundu billy bat muntatzen",
+    "hurrengoa",
+    "joan 12 orrira",
+    "zein orritan nago",
+    "hartu atseden bat",
+    "jarrai dezagun",
+    "zer ari naiz eraikitzen"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

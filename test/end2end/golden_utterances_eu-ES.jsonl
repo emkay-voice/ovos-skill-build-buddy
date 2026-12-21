@@ -1,0 +1,8 @@
+{"utterance": "lagundu billy eraikitzen", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "lagundu billy bat eraikitzen", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "lagundu hori eraikitzen", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "eraiki dezagun", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "jarrai dezagun", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "jarraitu nire muntaketarekin", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "zer ari naiz eraikitzen", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}
+{"utterance": "zer daukat erdi eginda", "lang": "eu-ES", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}

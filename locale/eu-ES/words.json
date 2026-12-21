@@ -1,0 +1,30 @@
+{
+  "numbers": {
+    "bat": 1,
+    "bi": 2,
+    "hiru": 3,
+    "lau": 4,
+    "bost": 5,
+    "sei": 6,
+    "zazpi": 7,
+    "zortzi": 8,
+    "bederatzi": 9,
+    "hamar": 10,
+    "hamaika": 11,
+    "hamabi": 12,
+    "hamabost": 15,
+    "hogei": 20
+  },
+  "ordinals": {
+    "lehena": 1,
+    "lehenengoa": 1,
+    "bigarrena": 2,
+    "hirugarrena": 3,
+    "laugarrena": 4,
+    "azkena": -1,
+    "bat zenbakia": 1,
+    "bi zenbakia": 2,
+    "hiru zenbakia": 3
+  },
+  "and": "eta"
+}

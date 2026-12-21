@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Baukumpel",
+  "description": "Blättert durch Bildanleitungen – ein LEGO-Set, ein IKEA-Regal – während du die Hände voll hast, sagt die Sicherheitshinweise und merkt sich, wo du warst.",
+  "examples": [
+    "hilf mir, set 10266 zu bauen",
+    "hilf mir, ein billy aufzubauen",
+    "weiter",
+    "geh zu seite 12",
+    "auf welcher seite bin ich",
+    "mach eine pause",
+    "lass uns weitermachen",
+    "was baue ich gerade"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

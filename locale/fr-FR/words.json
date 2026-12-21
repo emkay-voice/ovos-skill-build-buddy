@@ -1,0 +1,33 @@
+{
+  "numbers": {
+    "un": 1,
+    "une": 1,
+    "deux": 2,
+    "trois": 3,
+    "quatre": 4,
+    "cinq": 5,
+    "six": 6,
+    "sept": 7,
+    "huit": 8,
+    "neuf": 9,
+    "dix": 10,
+    "onze": 11,
+    "douze": 12,
+    "quinze": 15,
+    "vingt": 20
+  },
+  "ordinals": {
+    "premier": 1,
+    "première": 1,
+    "deuxième": 2,
+    "second": 2,
+    "troisième": 3,
+    "quatrième": 4,
+    "dernier": -1,
+    "dernière": -1,
+    "numéro un": 1,
+    "numéro deux": 2,
+    "numéro trois": 3
+  },
+  "and": "et"
+}

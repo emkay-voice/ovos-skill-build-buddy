@@ -1,0 +1,29 @@
+{
+  "skill_id": "ovos-skill-build-buddy.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-build-buddy",
+  "package_name": "ovos-skill-build-buddy",
+  "pip_spec": "ovos-skill-build-buddy",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Company de muntatge",
+  "description": "Passa les pàgines de les instruccions amb dibuixos – un set de LEGO, una prestatgeria d'IKEA – mentre tens les mans ocupades, llegeix els avisos de seguretat i recorda per on anaves.",
+  "examples": [
+    "ajuda'm a construir el set 10266",
+    "ajuda'm a muntar una billy",
+    "següent",
+    "vés a la pàgina 12",
+    "a quina pàgina sóc",
+    "fes una pausa",
+    "continuem",
+    "què estic construint"
+  ],
+  "tags": [
+    "emkay",
+    "instructions",
+    "assembly",
+    "lego",
+    "ikea",
+    "diy"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-build-buddy/main/icon.png"
+}

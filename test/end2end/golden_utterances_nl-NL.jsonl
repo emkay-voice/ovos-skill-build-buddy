@@ -1,0 +1,8 @@
+{"utterance": "help me een billy te bouwen", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "help me een billy in elkaar te zetten", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "help me het te bouwen", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "laten we het bouwen", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "laten we verder gaan", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "ga verder met mijn bouwwerk", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "wat ben ik aan het bouwen", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}
+{"utterance": "waar ben ik mee bezig", "lang": "nl-NL", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}

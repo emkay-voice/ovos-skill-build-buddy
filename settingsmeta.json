@@ -1,0 +1,17 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "Build Buddy",
+        "fields": [
+          {
+            "name": "read_warnings",
+            "type": "checkbox",
+            "label": "Say the safety warnings from the instructions before the first page",
+            "value": "true"
+          }
+        ]
+      }
+    ]
+  }
+}

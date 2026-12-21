@@ -1,0 +1,8 @@
+{"utterance": "hjælp mig med at bygge en billy", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "vis mig vejledningen til en billy", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build.intent", "machine_generated": true}
+{"utterance": "hjælp mig med at bygge den", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "lad os bygge den", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "build_it.intent", "machine_generated": true}
+{"utterance": "lad os fortsætte med at bygge", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "fortsæt mit byggeri", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "resume.intent", "machine_generated": true}
+{"utterance": "hvad er jeg ved at bygge", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}
+{"utterance": "hvad bygger jeg på", "lang": "da-DK", "skill_id": "ovos-skill-build-buddy.emkay-voice", "intent_label": "building.intent", "machine_generated": true}
