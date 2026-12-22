@@ -5,7 +5,24 @@ emits:
   ovos.build_buddy.start.response:
     when: 'after ovos.build_buddy.start – whether the build could be started'
     data: '{started}'
+  ovos.build_buddy.source.find.response:
+    when: 'after ovos.build_buddy.source.find'
+    data: '{products: [{source, id, name, image}]}'
+  ovos.build_buddy.source.open.response:
+    when: 'after ovos.build_buddy.source.open'
+    data: '{name, image, docs: [{title, pages}], warnings} or {error}'
+  ovos.build_buddy.source.page.response:
+    when: 'after ovos.build_buddy.source.page'
+    data: '{type, part, parts, data} or {error}'
+  ovos.peers.get:
+    when: 'in a browser: is there a house to borrow the instructions from?'
 listens:
+  ovos.build_buddy.source.find:
+    does: 'where there are sources: the products that fit {query, lang}. Lent to other devices by ovos-PHAL-plugin-peers'
+  ovos.build_buddy.source.open:
+    does: 'where there are sources: fetches the instructions of {source, id, lang}, and says how many pages each booklet has'
+  ovos.build_buddy.source.page:
+    does: 'where there are sources: {source, id, doc, page, part, lang} as a picture, in parts'
   ovos.build_buddy.offer:
     does: 'another skill (Bricks) offers a product – "help me build it" then starts it'
   ovos.build_buddy.start:

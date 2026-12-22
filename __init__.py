@@ -35,13 +35,15 @@ import sys
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_bus_client.session import SessionManager
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
-from ovos_workshop.skills import OVOSSkill
+from ovos_workshop.skills.converse import ConversationalSkill
 
 from .builds import Builds
 from .documents import Documents
+from .house import FIND, OPEN, PAGE, House, Lender
 from .sources import load_sources
 
 LOCALE = Path(__file__).resolve().parent / "locale"
@@ -83,7 +85,21 @@ def choice(answer, names, lang_words):
     return hits[0] if len(hits) == 1 else None
 
 
-class BuildBuddySkill(OVOSSkill):
+def of_the_room(name):
+    """What belongs to the one who asked: in a house, each Emkay has a build of its own on the screen, and
+    "next" in the living room doesn't turn the page in the bedroom."""
+    def get(self):
+        return self._rooms.get(SessionManager.get().session_id, {}).get(name)
+
+    def put(self, value):
+        self._rooms.setdefault(SessionManager.get().session_id, {})[name] = value
+    return property(get, put)
+
+
+class BuildBuddySkill(ConversationalSkill):
+    open = of_the_room("open")            # the build on the screen right now
+    offered = of_the_room("offered")      # {"source", "id", "name"} – what "help me build it" means
+    choices = of_the_room("choices")      # [(source, product)] on the screen to choose from
 
     @classproperty
     def runtime_requirements(self):
@@ -97,13 +113,17 @@ class BuildBuddySkill(OVOSSkill):
         self.sources = load_sources()
         self.documents = Documents(self.file_system.path)
         self.builds = Builds(self.file_system.path)
-        self.open = None          # the build on the screen right now
-        self.offered = None       # {"source", "id", "name"} – what "help me build it" means
+        self._rooms = {}          # session id -> what is on that screen
+        self.house = House(self.bus)
+        if not IN_BROWSER and self.sources:
+            # others may borrow it: an Emkay in a browser can't read the makers' sites (house.py)
+            lender = Lender(self.sources, self.documents, self.log)
+            for kind, answer in ((FIND, lender.find), (OPEN, lender.open), (PAGE, lender.page)):
+                self.add_event(kind, lambda m, answer=answer: self.bus.emit(m.response(answer(m.data or {}))))
         self.add_event("ovos.build_buddy.offer", self.handle_offer)
         self.add_event("ovos.build_buddy.start", self.handle_start_message)
         self.add_event("gui.interaction", self.handle_interaction)
         self.add_event(f"{self.skill_id}.select", self.handle_tapped)
-        self.choices = []         # [(source, product)] on the screen to choose from
 
     @property
     def words(self):
@@ -114,11 +134,19 @@ class BuildBuddySkill(OVOSSkill):
     @intent_handler("build.intent")
     def handle_build(self, message):
         thing = (message.data.get("thing") or message.data.get("number") or "").strip()
-        if not self.sources:
+        here = {n: s for n, s in self.sources.items() if self._can_fetch(s)}
+        borrow = not here and self.house.there()
+        if not self.sources and not borrow:
             self.speak_dialog("no_sources")
             return
         hits = []
-        for name, source in self.sources.items():
+        if borrow:
+            found = self.house.find(thing, self.lang)
+            if found is None:
+                self.speak_dialog("cant_fetch", {"name": thing})
+                return
+            hits = [(p["source"], p) for p in found]
+        for name, source in ({} if borrow else self.sources).items():
             try:
                 hits += [(name, p) for p in source.find(thing, self.lang)[:3]]
             except Exception as e:
@@ -132,6 +160,16 @@ class BuildBuddySkill(OVOSSkill):
                 return
             hits = [hits[pick]]
         self.start(*hits[0])
+
+    @staticmethod
+    def _can_fetch(source):
+        return not IN_BROWSER or getattr(source, "browser_can_fetch", True)
+
+    def _product(self, name, product_id, title=""):
+        """The product from its source here; from the house, it says its name when it is opened."""
+        source = self.sources.get(name)
+        product = source.get(product_id, self.lang) if source and self._can_fetch(source) else None
+        return product or {"id": product_id, "name": title}
 
     def _choose(self, hits):
         self.choices = hits
@@ -156,7 +194,7 @@ class BuildBuddySkill(OVOSSkill):
     def _tapped(self, value):
         """A tap on one of the products to choose from."""
         try:
-            hit = self.choices[int(value)]
+            hit = (self.choices or [])[int(value)]
         except (TypeError, ValueError, IndexError):
             return
         self.choices = []
@@ -165,11 +203,9 @@ class BuildBuddySkill(OVOSSkill):
     @intent_handler("build_it.intent")
     def handle_build_it(self, message):
         if self.offered:
-            source = self.sources.get(self.offered["source"])
-            if source:
-                product = source.get(self.offered["id"], self.lang) or {"id": self.offered["id"],
-                                                                         "name": self.offered.get("name", "")}
-                self.start(self.offered["source"], product)
+            offered = self.offered
+            if offered["source"] in self.sources or self.house.there():
+                self.start(offered["source"], self._product(offered["source"], offered["id"], offered.get("name", "")))
                 return
         build = self.builds.current()
         if build:
@@ -184,28 +220,27 @@ class BuildBuddySkill(OVOSSkill):
 
     def handle_start_message(self, message):
         data = message.data or {}
-        source = self.sources.get(data.get("source"))
         started = False
-        if source and data.get("id"):
-            product = source.get(str(data["id"]), self.lang) or {"id": str(data["id"]), "name": data.get("name", "")}
-            started = self.start(data["source"], product)
+        if data.get("id") and data.get("source") and (data["source"] in self.sources or self.house.there()):
+            started = self.start(data["source"], self._product(data["source"], str(data["id"]), data.get("name", "")))
         self.bus.emit(message.response({"started": bool(started)}))
 
     def start(self, source_name, product):
         """Fetch the instructions and show the first page (or the page you got to)."""
-        source = self.sources[source_name]
+        source = self.sources.get(source_name)
         going = self.builds.items.get(self.builds.key(source_name, product["id"]))
         if going and not going.get("finished"):
             self._resume(going)
             return True
+        if source is None or not self._can_fetch(source):
+            return self._start_from_house(source_name, product)
         try:
             docs = source.instructions(product["id"], self.lang)
         except Exception as e:
             self.log.warning(f"{source_name}: {e}")
             docs = []
         if not docs:
-            self.speak_dialog("cant_fetch_here" if IN_BROWSER and not source.browser_can_fetch else "no_instructions",
-                              {"name": product["name"]})
+            self.speak_dialog("no_instructions", {"name": product["name"]})
             return False
         self.speak_dialog("fetching", {"name": product["name"]})
         try:
@@ -215,23 +250,52 @@ class BuildBuddySkill(OVOSSkill):
             self.log.warning(f"fetching {product['name']}: {e}")
             self.speak_dialog("cant_fetch_here" if IN_BROWSER else "cant_fetch", {"name": product["name"]})
             return False
+        warnings = []
+        if self.settings.get("read_warnings", True):
+            warnings = source.warnings(self.documents.first_pages_text(self.documents.fetch(docs[0]["url"])), self.lang)
+        return self._begin(source_name, product, docs, warnings)
+
+    def _start_from_house(self, source_name, product):
+        """The instructions borrowed (house.py): the house finds and draws them, the build is kept here."""
+        if not self.house.there():
+            self.speak_dialog("cant_fetch_here", {"name": product["name"]})
+            return False
+        self.speak_dialog("fetching", {"name": product["name"]})
+        got = self.house.open(source_name, product["id"], self.lang, product["name"])
+        if not got.get("docs"):
+            self.speak_dialog("cant_fetch", {"name": product["name"]})
+            return False
+        product = {"id": product["id"], "name": got["name"], "image": got.get("image") or product.get("image") or ""}
+        docs = [{**d, "house": n} for n, d in enumerate(got["docs"])]
+        return self._begin(source_name, product, docs, got.get("warnings") or [])
+
+    def _begin(self, source_name, product, docs, warnings):
         build = self.builds.start(source_name, product, docs)
         self.speak_dialog("found", {"name": product["name"], "pages": sum(d["pages"] for d in docs),
                                     "booklets": len(docs)})
-        if self.settings.get("read_warnings", True):
-            text = self.documents.first_pages_text(self.documents.fetch(docs[0]["url"]))
-            for warning in source.warnings(text, self.lang)[:3]:
-                self.speak_dialog("warning")
-                self.speak(warning)
+        for warning in warnings[:3] if self.settings.get("read_warnings", True) else []:
+            self.speak_dialog("warning")
+            self.speak(warning)
         self._open(build)
         return True
+
+    def _picture(self, build):
+        """The page as a picture: drawn here, or by the house. None if neither can right now."""
+        doc = build["docs"][build["doc"]]
+        try:
+            if "house" in doc:
+                return self.house.page(build["source"], build["id"], doc["house"], build["page"], self.lang)
+            return self.documents.picture(self.documents.fetch(doc["url"]), build["page"])
+        except Exception as e:
+            self.log.warning(f"{build['name']}, page {build['page']}: {e}")
+            return None
 
     # ---- the pages ------------------------------------------------------------
 
     def _open(self, build, say_page=False):
         self.open = build
         doc = build["docs"][build["doc"]]
-        picture = self.documents.picture(self.documents.fetch(doc["url"]), build["page"])
+        picture = self._picture(build)
         booklet = f" · {build['doc'] + 1}/{len(build['docs'])}" if len(build["docs"]) > 1 else ""
         caption = f"{build['page']} / {doc['pages']}{booklet}"
         if picture or build.get("image"):
