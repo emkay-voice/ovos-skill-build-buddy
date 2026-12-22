@@ -57,7 +57,14 @@ Without it, Build Buddy says the page number and shows the product, so you
 follow along in the paper booklet.
 
 In Emkay in a browser, the makers' sites don't let a web page fetch their
-instructions, so there Build Buddy tells you it can't – on Emkay Home it can.
+instructions. With an [Emkay Home](https://github.com/emkay-voice/emkay-home) in the
+house that has Build Buddy and its sources, the Emkay borrows that part: the house
+finds the instructions and draws the pages (over
+[ovos-PHAL-plugin-peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers)), and the
+build and the page you got to stay on the Emkay. Without a house, it tells you it can't.
+
+In a house, each Emkay has its own build on the screen: "next" in the living room
+doesn't turn the page in the bedroom.
 
 ## Settings
 

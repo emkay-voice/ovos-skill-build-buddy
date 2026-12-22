@@ -15,7 +15,7 @@ def test_picture_or_none(tmp_path):
     from ovos_skill_build_buddy.documents import Documents
     picture = Documents.picture(pdf(2), 2, width=100)
     if Documents.can_draw():
-        assert picture.startswith("data:image/png;base64,")
+        assert picture.startswith("data:image/jpeg;base64,")
     else:
         assert picture is None
 

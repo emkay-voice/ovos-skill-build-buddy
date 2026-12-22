@@ -58,7 +58,9 @@ class Documents:
 
     @staticmethod
     def picture(data, page, width=1000):
-        """Page `page` (1-based) as a PNG data URL, or None where pages can't be drawn."""
+        """Page `page` (1-based) as a JPEG data URL, or None where pages can't be drawn.
+        A drawing on white paper is a fifth of the size it is as PNG, and it may have
+        to cross the network to a screen."""
         if pypdfium2 is None:
             return None
         pdf = pypdfium2.PdfDocument(data)
@@ -67,7 +69,7 @@ class Documents:
             scale = width / p.get_width()
             image = p.render(scale=scale).to_pil()
             out = io.BytesIO()
-            image.save(out, format="PNG")
-            return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
+            image.convert("RGB").save(out, format="JPEG", quality=85)
+            return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
         finally:
             pdf.close()
