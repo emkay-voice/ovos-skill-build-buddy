@@ -12,19 +12,23 @@ from ovos_skill_build_buddy.house import FIND, NS, OPEN, PAGE, PART, House, Lend
 
 
 def ping(skill, utterance, session="kitchen"):
-    """What ovos-core asks before it gives a sentence to a skill that is active."""
+    """What ovos-core asks before it gives a sentence to a skill that is active, both ways it does: to all, and
+    (ovos-workshop before 9) to each skill."""
     skill.bus.sent.clear()
-    skill.bus.emit(Message("ovos.converse.ping", {"utterances": [utterance], "lang": "en-US"},
-                           {"session": {"session_id": session, "converse_handlers": [{"skill_id": skill.skill_id, "activated_at": 9e9}]}}))
-    return [m.data["result"] for m in skill.bus.sent if m.msg_type == "ovos.converse.pong"]
+    for kind in ("ovos.converse.ping", f"{skill.skill_id}.converse.ping"):
+        skill.bus.emit(Message(kind, {"utterances": [utterance], "lang": "en-US"}, {"session": {
+            "session_id": session, "converse_handlers": [{"skill_id": skill.skill_id, "activated_at": 9e9}]}}))
+    heard = [m.data.get("result", m.data.get("can_handle")) for m in skill.bus.sent if m.msg_type.endswith("converse.pong")]
+    assert heard, "no answer"
+    return any(heard)
 
 
 def test_ovos_core_is_told_that_next_is_for_us(skill):
-    assert ping(skill, "next") == [False]            # nothing open
+    assert ping(skill, "next") is False            # nothing open
     skill.handle_build(Message("test", {"thing": "set 10266"}))
     skill._rooms["kitchen"] = skill._rooms["default"]
-    assert ping(skill, "next") == [True]
-    assert ping(skill, "play some jazz") == [False]
+    assert ping(skill, "next") is True
+    assert ping(skill, "play some jazz") is False
 
 
 def test_a_build_in_each_room(skill, monkeypatch):
