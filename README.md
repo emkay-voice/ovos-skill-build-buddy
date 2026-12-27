@@ -68,7 +68,29 @@ doesn't turn the page in the bedroom.
 
 ## Settings
 
-- Read the warnings aloud: on/off
+In the control panel: whether the warnings are read aloud.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-build-buddy.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `read_warnings` | `true` | Say the safety warnings from the instructions before the first page |
+
+For example, to go straight to the first page:
+
+```json
+{
+  "read_warnings": false
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep
+the rest. Changes work at once.
+
+LEGO and IKEA are plugins with no settings of their own: install one to have it
+(`pip install ovos-build-buddy-plugin-lego`), uninstall it to be rid of it.
 
 ## Languages
 
